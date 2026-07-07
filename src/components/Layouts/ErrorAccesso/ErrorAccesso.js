@@ -1,6 +1,5 @@
-import { FaInfoCircle } from 'react-icons/fa'
-import { IconClose } from '../IconClose'
 import styles from './ErrorAccesso.module.css'
+import { FaInfoCircle } from 'react-icons/fa'
 import { useAuth } from '@/contexts'
 import { useEffect } from 'react'
 

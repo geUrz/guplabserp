@@ -40,7 +40,7 @@ const getToggleIVA = async () => {
 export function CotizacionPDF(props) {
 
   const { cotizacionData, conceptos, ivaValue } = props
-
+  
   const [isLoading, setIsLoading] = useState(false)
 
   const generarPDF = async () => {
@@ -59,57 +59,57 @@ export function CotizacionPDF(props) {
       }
     )
 
-    const logoImg = 'img/logo.png' 
-    /* const logoImg = 'img/logo1.webp'   */
-    const logoWidth = 58
-    const logoHeight = 16
+    const logoImg = 'img/logo1.png'
+    const logoWidth = 34
+    const logoHeight = 26
     const marginRightLogo = 12
 
     const pageWidth = doc.internal.pageSize.getWidth()
 
     const xPosition = pageWidth - logoWidth - marginRightLogo
 
-    doc.addImage(logoImg, 'PNG', xPosition, 18, logoWidth, logoHeight)
+    doc.addImage(logoImg, 'PNG', xPosition, 12, logoWidth, logoHeight)
 
     doc.setFont('helvetica')
 
+    const marginleft = 12
     const marginRight = 12
     const font1 = 12
     const font2 = 10
     const font3 = 9
 
-    doc.setFontSize(`${font2}`)
-    doc.setTextColor(0, 0, 0)
-    doc.text('CLICKNET', 15, 23)
-    doc.setFontSize(`${font2}`)
-    doc.setTextColor(120, 120, 120)
-    doc.text('Punta Este Corporativo', 15, 27)
-    doc.text('Calzada Carranza 951,', 15, 31)
-    doc.text('Piso 10 Suite 304, Interior "E"', 15, 35)
-    doc.text('C.P. 2125', 15, 39)
-    doc.setFontSize(`${font3}`)
-    doc.setTextColor(0, 0, 0)
-    doc.text('Juan Roberto Espinoza Espinoza', 15, 43)
-    doc.setFontSize(`${font3}`)
-    doc.setTextColor(120, 120, 120)
-    doc.text('RFC: EIEJ8906244J3', 15, 47)   
+    function capitalize(str = '') {
+  return str
+    .toLowerCase()
+    .replace(/\p{L}+/gu, word =>
+      word.charAt(0).toUpperCase() + word.slice(1)
+    );
+}
+
+      doc.setFontSize(`${font2}`)
+      doc.setTextColor(0, 0, 0)
+      doc.text('GUPLABS', marginleft, 23)
+      doc.setFontSize(`${font3}`)
+      doc.setTextColor(120, 120, 120)
+      doc.text('Gerardo Urzua Peregrina', marginleft, 27)
+      doc.text('RFC: UUPG84082033A', marginleft, 31)  
 
     doc.setFontSize(`${font2}`)
     doc.setFont("helvetica", "bold")
     doc.setTextColor(0, 0, 0)
-    doc.text('Cliente', 15, 54)
+    doc.text('Cliente', marginleft, 54)
     doc.setFontSize(`${font2}`)
     doc.setFont("helvetica", "normal")
     doc.setTextColor(120, 120, 120)
-    doc.text(`${getValueOrDefault(cotizacionData.cliente_nombre)}`, 15, 58)
+    doc.text(`${capitalize(getValueOrDefault(cotizacionData.cliente_nombre))}`, marginleft, 58)
     doc.setFontSize(`${font2}`)
     doc.setFont("helvetica", "bold")
     doc.setTextColor(0, 0, 0)
-    doc.text('Atención a', 15, 64)
+    doc.text('Atención a', marginleft, 64)
     doc.setFontSize(`${font2}`)
     doc.setFont("helvetica", "normal")
     doc.setTextColor(120, 120, 120)
-    doc.text(`${getValueOrDefault(cotizacionData.cliente_contacto)}`, 15, 68)
+    doc.text(`${capitalize(getValueOrDefault(cotizacionData.cliente_contacto))}`, marginleft, 68)
 
     doc.setFontSize(`${font1}`)
     doc.setFont("helvetica", "bold")
@@ -177,7 +177,7 @@ export function CotizacionPDF(props) {
       bodyStyles: { fontSize: `${font3}` },
       columnStyles: {
         0: { cellWidth: 20 },
-        1: { cellWidth: 95 },
+        1: { cellWidth: 98 },
         2: { cellWidth: 25 },
         3: { cellWidth: 18 },
         4: { cellWidth: 25 },
@@ -186,7 +186,7 @@ export function CotizacionPDF(props) {
         valign: 'middle'
       },
 
-      margin: { top: 0, left: 15, bottom: 0, right: 12 },
+      margin: { top: 0, left: marginleft, bottom: 0, right: marginRight },
 
     })
 
@@ -255,28 +255,15 @@ export function CotizacionPDF(props) {
 
 
     doc.setFontSize(`${font3}`)
-    doc.setTextColor(0, 0, 0)
-    doc.text('• Precio en pesos.', 50, 260)
-    doc.text('• Se requiere un anticipo del 50%.', 50, 265)
-    doc.text('• Todos nuestros equipos cuentan con 1 año de garantía', 50, 270)
-    doc.text('  por defecto de fabrica.', 50, 275)
-    doc.text('• Esta cotización tiene una vigencia de 15 días.', 50, 280)
-
-    const qrCodeText = 'https://www.facebook.com/clicknet.mx'
-    const qrCodeDataUrl = await QRCode.toDataURL(qrCodeText)
-    doc.addImage(qrCodeDataUrl, 'PNG', 10, 252, 40, 40)
-
-    /* const addFooterText = () => {
-      const text = 'www.clicknetmx.com'
-      const textWidth = doc.getTextWidth(text)
-      const x = (pageWidth - textWidth) / 2
-      const y = doc.internal.pageSize.height - 5 // Posición a 10 mm del borde inferior
-      doc.setFontSize(8)
-      doc.setTextColor(120, 120, 120)
-      doc.text(text, x, y)
-    }
-
-    addFooterText() */
+        doc.setTextColor(0, 0, 0)
+        doc.text('• Precio en pesos.', 50, 260)
+        doc.text('• Se requiere un anticipo del 70% para dar inicio al proyecto..', 50, 265)
+        doc.text('• Este documento no es un comprobante fiscal válido.', 50, 270)
+        doc.text('• Para efectos fiscales, se requiere una factura electrónica.', 50, 275)
+    
+        const qrCodeText = 'https://www.guplabs.com'
+        const qrCodeDataUrl = await QRCode.toDataURL(qrCodeText)
+        doc.addImage(qrCodeDataUrl, 'PNG', 10, 248, 40, 40)
 
     doc.save(`cotizacion_${cotizacionData.folio}.pdf`)
 

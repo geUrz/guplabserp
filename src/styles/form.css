@@ -181,7 +181,7 @@
 @media screen and (min-width:768px) {
 
   .ui.form input, .ui.form textarea, .ui.selection.dropdown{
-    width: 450px !important;
+    width: 300px !important;
   }
 
   .ui.form textarea{

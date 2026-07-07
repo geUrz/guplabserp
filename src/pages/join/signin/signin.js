@@ -168,7 +168,7 @@ export default function Signin() {
 
         <div className={styles.footer}>
           <div className={styles.section}>
-            <h1>© 2025 GUPLabs</h1>
+            <h1>© 2026 GUPLABS</h1>
           </div>
         </div>
 

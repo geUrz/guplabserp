@@ -24,7 +24,7 @@ export function ReportePDF(props) {
       format: 'a4'
     })
 
-    const addFooterText = () => {
+    /* const addFooterText = () => {
       const text = 'www.clicknetmx.com'
       const textWidth = doc.getTextWidth(text)
       const x = (pageWidth - textWidth) / 2
@@ -32,18 +32,19 @@ export function ReportePDF(props) {
       doc.setFontSize(8)
       doc.setTextColor(120, 120, 120)
       doc.text(text, x, y)
-    } 
+    }  */
 
     const logoImg = 'img/logo.png'
-    const logoWidth = 58
-    const logoHeight = 16
+    //const logoImg = 'img/logo1.png'
+    const logoWidth = 48
+    const logoHeight = 18
     const marginRightLogo = 12
 
     const pageWidth = doc.internal.pageSize.getWidth()
 
     const xPosition = pageWidth - logoWidth - marginRightLogo
 
-    doc.addImage(logoImg, 'PNG', xPosition, 18, logoWidth, logoHeight)
+    doc.addImage(logoImg, 'PNG', xPosition, 12, logoWidth, logoHeight)
 
     doc.setFont('helvetica')
 
@@ -67,7 +68,7 @@ export function ReportePDF(props) {
     doc.text('Juan Roberto Espinoza Espinoza', 15, 43)
     doc.setFontSize(`${font3}`)
     doc.setTextColor(120, 120, 120)
-    doc.text('RFC: EIEJ8906244J3', 15, 47)   
+    doc.text('RFC: EIEJ8906244J3', 15, 47)  
 
     doc.setFontSize(`${font2}`)
     doc.setTextColor(0, 0, 0)
@@ -243,7 +244,7 @@ export function ReportePDF(props) {
         margin: { top: 0, left: marginMain, right: marginMain },
       })
 
-      addFooterText()
+      //addFooterText()
 
       const imgEvi = [
         { img: reporteData.img1, title: reporteData.title1 },

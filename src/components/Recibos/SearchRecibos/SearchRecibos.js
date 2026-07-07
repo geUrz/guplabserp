@@ -27,7 +27,7 @@ export function SearchRecibos(props) {
 
   useEffect(() => {
     const fetchData = async () => {
-      if (query.trim().length < 1) {
+      if (query.trim().length < 3) {
         setError('')
         dispatch(clearSearchResults())
         return;

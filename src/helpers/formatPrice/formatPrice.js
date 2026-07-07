@@ -33,16 +33,58 @@ export function formatTotal(price, quantity) {
 }
 
 export const formatCurrencyInput = (value) => {
-  const number = Number(value) || '$';
-  return number.toLocaleString("es-MX", {
-    style: "currency",
-    currency: "MXN",
-    minimumFractionDigits: 0,
-  });
-}
 
-export const parseCurrencyInput = (input) => {
-  const cleaned = input.replace(/\D/g, "");
-  if (cleaned === "") return 0;
-  return parseInt(cleaned, 10);
-}
+  if (value === null || value === undefined) return "";
+
+  let stringValue = String(value);
+
+  // permitir escribir decimal temporal
+  if (stringValue.endsWith(".")) {
+
+    const integerPart = stringValue.slice(0, -1);
+
+    const formattedInteger = integerPart.replace(
+      /\B(?=(\d{3})+(?!\d))/g,
+      ","
+    );
+
+    return `$${formattedInteger}.`;
+  }
+
+  // separar enteros y decimales
+  const [integerPart, decimalPart] = stringValue.split(".");
+
+  const formattedInteger = integerPart.replace(
+    /\B(?=(\d{3})+(?!\d))/g,
+    ","
+  );
+
+  return `$${formattedInteger}${
+    decimalPart !== undefined ? "." + decimalPart : ""
+  }`;
+};
+
+export const parseCurrencyInput = (value) => {
+
+  if (typeof value !== "string") {
+    value = String(value || "");
+  }
+
+  // quitar $
+  value = value.replace(/\$/g, "");
+
+  // quitar comas
+  value = value.replace(/,/g, "");
+
+  // permitir solo numeros y un punto
+  value = value.replace(/[^\d.]/g, "");
+
+  // evitar multiples puntos
+  const parts = value.split(".");
+
+  if (parts.length > 2) {
+    value = parts[0] + "." + parts.slice(1).join("");
+  }
+
+  return value;
+};

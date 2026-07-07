@@ -266,6 +266,7 @@ export function ReciboForm(props) {
               <Dropdown
                 placeholder='Seleccionar'
                 fluid
+                search
                 selection
                 options={clientes.map(cliente => ({ key: cliente.id, text: cliente.nombre, value: cliente.id }))}
                 value={cliente_id}

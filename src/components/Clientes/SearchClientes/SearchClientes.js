@@ -38,7 +38,7 @@ export function SearchClientes(props) {
 
   useEffect(() => {
     const fetchData = async () => {
-      if (query.trim().length < 1) {
+      if (query.trim().length < 0) {
         setError("");
         dispatch(clearSearchResults());
         return;

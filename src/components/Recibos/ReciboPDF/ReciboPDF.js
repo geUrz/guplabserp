@@ -58,17 +58,16 @@ export function ReciboPDF() {
       }
     )
 
-    //const logoImg = 'img/logo.png'
-    const logoImg = 'img/logo1.webp'
-    const logoWidth = 58
-    const logoHeight = 16
+    const logoImg = 'img/logo1.png'
+    const logoWidth = 34
+    const logoHeight = 26
     const marginRightLogo = 12
 
     const pageWidth = doc.internal.pageSize.getWidth()
 
     const xPosition = pageWidth - logoWidth - marginRightLogo
 
-    doc.addImage(logoImg, 'PNG', xPosition, 18, logoWidth, logoHeight)
+    doc.addImage(logoImg, 'PNG', xPosition, 12, logoWidth, logoHeight)
 
     doc.setFont('helvetica')
 
@@ -77,25 +76,20 @@ export function ReciboPDF() {
     const font2 = 10
     const font3 = 9
 
-    function capitalize(str) {
-      return str.replace(/\b\w/g, char => char.toUpperCase());
-    }
-
-      /* doc.setFontSize(`${font2}`)
-      doc.setTextColor(0, 0, 0)
-      doc.text('CLICKNET', 15, 23)
+    function capitalize(str = '') {
+  return str
+    .toLowerCase()
+    .replace(/\p{L}+/gu, word =>
+      word.charAt(0).toUpperCase() + word.slice(1)
+    );
+}
       doc.setFontSize(`${font2}`)
-      doc.setTextColor(120, 120, 120)
-      doc.text('Punta Este Corporativo', 15, 27)
-      doc.text('Calzada Carranza 951,', 15, 31)
-      doc.text('Piso 10 Suite 304, Interior "E"', 15, 35)
-      doc.text('C.P. 2125', 15, 39)
-      doc.setFontSize(`${font3}`)
       doc.setTextColor(0, 0, 0)
-      doc.text('Juan Roberto Espinoza Espinoza', 15, 43)
+      doc.text('GUPLABS', 15, 23)
       doc.setFontSize(`${font3}`)
       doc.setTextColor(120, 120, 120)
-      doc.text('RFC: EIEJ8906244J3', 15, 47)   */
+      doc.text('Gerardo Urzua Peregrina', 15, 27)
+      doc.text('RFC: UUPG84082033A', 15, 31)  
 
     doc.setFontSize(`${font2}`)
     doc.setFont("helvetica", "bold")
@@ -246,21 +240,9 @@ export function ReciboPDF() {
     doc.text('• Este documento no es un comprobante fiscal válido.', 50, 265)
     doc.text('• Para efectos fiscales, se requiere una factura electrónica.', 50, 270)
 
-    const qrCodeText = 'https://www.facebook.com/clicknet.mx'
+    const qrCodeText = 'https://www.guplabs.com'
     const qrCodeDataUrl = await QRCode.toDataURL(qrCodeText)
     doc.addImage(qrCodeDataUrl, 'PNG', 10, 248, 40, 40)
-
-    /* const addFooterText = () => {
-      const text = 'www.clicknetmx.com'
-      const textWidth = doc.getTextWidth(text)
-      const x = (pageWidth - textWidth) / 2
-      const y = doc.internal.pageSize.height - 5 // Posición a 10 mm del borde inferior
-      doc.setFontSize(8)
-      doc.setTextColor(120, 120, 120)
-      doc.text(text, x, y)
-    }
-
-    addFooterText() */
 
     doc.save(`recibo_${recibo.folio}.pdf`)
 

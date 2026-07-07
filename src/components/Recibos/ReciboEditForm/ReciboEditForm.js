@@ -164,6 +164,7 @@ export function ReciboEditForm(props) {
             <Dropdown
               placeholder='Seleccionar'
               fluid
+              search
               selection
               options={negocios.map(negocio => ({
                 key: negocio.id,
