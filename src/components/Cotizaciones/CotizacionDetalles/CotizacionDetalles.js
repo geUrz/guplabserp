@@ -87,11 +87,9 @@ export function CotizacionDetalles(props) {
     setCurrentConcept(concepto.id)
   }
 
-
-  const onOpenCloseConcep = (concepto) => {
+  const onOpenCloseConcep = () => {
     setShowForm((prevState) => !prevState)
-    setCurrentConcept(concepto.id)
-  }
+}
 
   const onOpenCloseEditConcep = (concepto) => {
     setShowEditConcept((prevState) => !prevState)

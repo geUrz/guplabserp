@@ -24,7 +24,6 @@ const openDB = () => {
   })
 };
 
-// Función para obtener el valor de toggleIVA desde IndexedDB
 const getToggleIVA = async () => {
   const db = await openDB()
   const transaction = db.transaction('settings', 'readonly')
@@ -88,11 +87,12 @@ export function CotizacionPDF(props) {
 
       doc.setFontSize(`${font2}`)
       doc.setTextColor(0, 0, 0)
-      doc.text('GUPLABS', marginleft, 23)
+      doc.text('GUPLABS | SOLUCIONES TECNOLÓGICAS', marginleft, 23)
       doc.setFontSize(`${font3}`)
       doc.setTextColor(120, 120, 120)
-      doc.text('Gerardo Urzua Peregrina', marginleft, 27)
-      doc.text('RFC: UUPG84082033A', marginleft, 31)  
+      doc.text('Desarrollo de software a la medida, diseño de tarjetas', marginleft, 27)
+      doc.text('electrónicas, automatización e integración de soluciones IoT', marginleft, 31)  
+      doc.text('para equipos eléctricos y electromecánicos.', marginleft, 35)  
 
     doc.setFontSize(`${font2}`)
     doc.setFont("helvetica", "bold")
@@ -228,7 +228,7 @@ export function CotizacionPDF(props) {
     const verticalData = [
       ...toggleIVA ? [
         ['Subtotal:', `${formatCurrency(subtotal)}`],
-        ['IVA:', `${formatCurrency(iva)}`],
+        [`${(ivaValue)}% IVA:`, `${formatCurrency(iva)}`],
       ] : [],
       ['Total:', `${formatCurrency(total)}`]
     ];
@@ -257,13 +257,13 @@ export function CotizacionPDF(props) {
     doc.setFontSize(`${font3}`)
         doc.setTextColor(0, 0, 0)
         doc.text('• Precio en pesos.', 50, 260)
-        doc.text('• Se requiere un anticipo del 70% para dar inicio al proyecto..', 50, 265)
-        doc.text('• Este documento no es un comprobante fiscal válido.', 50, 270)
-        doc.text('• Para efectos fiscales, se requiere una factura electrónica.', 50, 275)
+        doc.text('• Servicio sujeto a pago mensual conforme al plan contratado.', 50, 265)
+        doc.text('• Los precios indicados incluyen IVA cuando este se desglose expresamente.', 50, 270)
+        doc.text('• Vigencia de la cotización: 15 días naturales a partir de su emisión.', 50, 275)
     
         const qrCodeText = 'https://www.guplabs.com'
         const qrCodeDataUrl = await QRCode.toDataURL(qrCodeText)
-        doc.addImage(qrCodeDataUrl, 'PNG', 10, 248, 40, 40)
+        doc.addImage(qrCodeDataUrl, 'PNG', 10, 252, 40, 40)
 
     doc.save(`cotizacion_${cotizacionData.folio}.pdf`)
 

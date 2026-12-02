@@ -111,7 +111,7 @@ export function CotizacionConceptosForm(props) {
         <Form>
           <FormGroup widths='equal'>
             <FormField error={!!errors.tipo}>
-              <Label>Tipo</Label>
+              <Label>Tipo *</Label>
               <Dropdown
                 name="tipo"
                 placeholder='Seleccionar'
@@ -124,7 +124,7 @@ export function CotizacionConceptosForm(props) {
               {errors.tipo && <Message negative>{errors.tipo}</Message>}
             </FormField>
             <FormField error={!!errors.concepto}>
-              <Label>Concepto</Label>
+              <Label>Concepto *</Label>
               <Input
                 type="text"
                 name="concepto"
